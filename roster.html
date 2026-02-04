@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Management Roster</title>
+    <link rel="stylesheet" href="./css/style.css" type="text/css" media="all" />
+    <link rel="icon" type="image/x-icon" href="./img/logo.png">
+</head>
+<body>
+    <div class="header">
+        <h1>Roster Plan</h1>
+        <div class="user-info">
+            <span id="userDisplay"></span>
+            <button class="logout-btn" id="logoutBtn">Logout</button>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <h2>Add Roster Entry</h2>
+        <div id="formError" class="error"></div>
+        <div id="formSuccess" class="success"></div>
+        <form id="rosterForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="rosterUsername">Username</label>
+                    <input type="text" id="rosterUsername" required>
+                </div>
+                <div class="form-group">
+                    <label for="rosterAddress">Address</label>
+                    <input type="text" id="rosterAddress" placeholder="Enter address" required>
+                </div>
+                <div class="form-group">
+                    <label for="rosterStart">Start Time</label>
+                    <input type="time" id="rosterStart" required>
+                </div>
+                <div class="form-group">
+                    <label for="rosterEnd">End Time</label>
+                    <input type="time" id="rosterEnd" required>
+                </div>
+            </div>
+            <button type="submit" class="btn">Add Entry</button>
+        </form>
+    </div>
+
+    <div class="roster-container">
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 20px 30px;">
+            <h2 style="margin: 0;">Roster Entries</h2>
+            <button class="btn" id="copyBtn" style="padding: 10px 20px;">Copy Filtered</button>
+        </div>
+        
+        <div class="filter-container">
+            <h3>Filter by Time Range</h3>
+            <div class="filter-grid">
+                <div class="form-group">
+                    <label for="filterStartTime">From Time</label>
+                    <input type="time" id="filterStartTime">
+                </div>
+                <div class="form-group">
+                    <label for="filterEndTime">To Time</label>
+                    <input type="time" id="filterEndTime">
+                </div>
+                <div class="form-group" style="display: flex; align-items: flex-end; gap: 10px;">
+                    <button class="btn" id="applyFilterBtn" style="flex: 1;">Apply Filter</button>
+                    <button class="btn" id="clearFilterBtn" style="flex: 1; background: #888;">Clear</button>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Username</th>
+                    <th>Address</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="rosterTableBody">
+                <tr>
+                    <td colspan="5" style="text-align: center;">Loading...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Edit Roster Entry</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div id="modalError" class="error"></div>
+            <form id="editForm">
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editUsername">Username</label>
+                    <input type="text" id="editUsername" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editAddress">Address</label>
+                    <input type="text" id="editAddress" placeholder="Enter address" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editStart">Start Time</label>
+                    <input type="time" id="editStart" required>
+                </div>
+                <div class="form-group" style="margin-bottom: 15px;">
+                    <label for="editEnd">End Time</label>
+                    <input type="time" id="editEnd" required>
+                </div>
+                <button type="submit" class="btn">Update Entry</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- <script type="module" src="app.js"></script> -->
+
+    <div class="copy-notification" id="copyNotification">
+        Copied to clipboard!
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    <script type="module" src="./js/app.js"></script>
+</body>
+</html>
